@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080610">
+<title>NEXORA — Digital Universe</title>
+<meta name="description" content="NEXORA | فروش خدمات دیجیتال، تلگرام، شماره مجازی و سرویس‌های آنلاین">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#080610;
+ --panel:#100d1c;
+ --panel2:#171128;
+ --purple:#9747ff;
+ --violet:#6d28d9;
+ --pink:#d65cff;
+ --white:#f8f5ff;
+ --muted:#a69bb9;
+ --border:rgba(166,99,255,.2);
+ --glow:0 0 35px rgba(151,71,255,.2);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ font-family:'Vazirmatn',sans-serif;
+ color:var(--white);
+ background:
+ radial-gradient(ellipse at 50% -10%,rgba(112,38,190,.22),transparent 42%),
+ radial-gradient(circle at 90% 50%,rgba(79,35,135,.07),transparent 30%),
+ var(--bg);
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.container{width:min(1120px,92%);margin:auto}
+.glow-text{color:#bd8aff;text-shadow:0 0 25px rgba(151,71,255,.5)}
+.purple{color:var(--purple)}
+
+/* NAVBAR */
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(8,6,16,.86);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{
+ font-size:26px;font-weight:900;letter-spacing:3px;
+ text-shadow:0 0 25px rgba(151,71,255,.6);
+}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:26px;color:var(--muted);font-size:13px}
+.nav-links a:hover{color:white}
+.nav-action,.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;padding:12px 20px;border-radius:11px;
+ background:linear-gradient(110deg,#7132c5,#a34cff);
+ color:white;font-size:13px;font-weight:800;
+ border:1px solid rgba(255,255,255,.1);
+ box-shadow:0 0 22px rgba(151,71,255,.18);
+ transition:.25s;cursor:pointer;
+}
+.nav-action:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(151,71,255,.4)}
+.btn-outline{background:transparent;border:1px solid var(--border);box-shadow:none}
+.menu-toggle{
+ display:none;background:transparent;color:white;
+ border:1px solid var(--border);padding:9px 12px;border-radius:9px;
+}
+
+/* HERO */
+.hero{
+ min-height:650px;display:grid;
+ grid-template-columns:1.05fr .95fr;
+ align-items:center;gap:30px;padding:75px 0 55px;
+}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ border:1px solid var(--border);
+ background:rgba(151,71,255,.08);
+ color:#d5b8ff;border-radius:30px;
+ padding:8px 14px;font-size:11px;letter-spacing:1px;
+ margin-bottom:23px;
+}
+.live-dot{
+ width:7px;height:7px;background:#b46aff;
+ border-radius:50%;box-shadow:0 0 12px #b46aff;
+}
+.hero h1{font-size:clamp(43px,6.7vw,76px);line-height:1.25;font-weight:900}
+.hero h1 span{
+ display:block;color:var(--purple);
+ text-shadow:0 0 35px rgba(151,71,255,.42);
+}
+.hero-desc{
+ max-width:500px;color:var(--muted);
+ font-size:14px;line-height:2.4;margin:22px 0 27px;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{
+ display:flex;gap:25px;flex-wrap:wrap;margin-top:35px;
+ color:var(--muted);font-size:11px;
+}
+.hero-meta strong{color:white;font-size:15px;display:block}
+
+/* BRAND VISUAL */
+.visual{
+ min-height:420px;display:grid;place-items:center;
+ position:relative;isolation:isolate;
+}
+.visual::before{
+ content:"";position:absolute;width:330px;height:330px;
+ background:rgba(118,43,207,.18);filter:blur(85px);
+ border-radius:50%;z-index:-1;
+}
+.ring{
+ position:absolute;width:300px;height:300px;
+ border:1px solid rgba(181,116,255,.6);
+ border-radius:50%;box-shadow:0 0 45px rgba(151,71,255,.12);
+ animation:spin 22s linear infinite;
+}
+.ring:before,.ring:after{
+ content:"";position:absolute;inset:22px;
+ border:1px dashed rgba(194,145,255,.5);border-radius:50%;
+}
+.ring:after{inset:48px;border-style:solid;border-color:rgba(151,71,255,.3)}
+.ring.r2{width:365px;height:220px;transform:rotate(55deg);animation:spin2 18s linear infinite}
+.brand-core{
+ width:145px;height:145px;border-radius:34px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#32145b,#100b1e);
+ border:1px solid rgba(202,160,255,.8);
+ box-shadow:0 0 65px rgba(151,71,255,.38),inset 0 0 35px rgba(151,71,255,.15);
+ font-size:88px;font-weight:900;z-index:2;
+ transform:rotate(-8deg);
+}
+.brand-caption{
+ position:absolute;bottom:15px;
+ letter-spacing:9px;font-size:13px;color:#d5b5ff;
+ text-shadow:0 0 20px var(--purple);
+}
+.spark{
+ position:absolute;width:6px;height:6px;border-radius:50%;
+ background:#d8b5ff;box-shadow:0 0 15px #b46aff;
+ animation:float 4s ease-in-out infinite;
+}
+.s1{top:18%;left:17%}.s2{bottom:22%;right:15%;animation-delay:1s}
+.s3{top:27%;right:17%;animation-delay:2s}
+.s4{bottom:25%;left:20%;animation-delay:1.5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin2{to{transform:rotate(415deg)}}
+@keyframes float{50%{transform:translateY(-20px) scale(1.6)}}
+
+/* SECTION */
+section{padding:75px 0}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading .mini{
+ color:#bd8aff;font-size:11px;letter-spacing:3px;margin-bottom:9px;
+}
+.section-heading h2{font-size:30px;font-weight:900}
+.section-heading p{color:var(--muted);font-size:13px;margin-top:10px}
+
+/* SERVICES */
+.service-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.service{
+ padding:23px 20px;min-height:205px;
+ border:1px solid var(--border);border-radius:16px;
+ background:linear-gradient(145deg,rgba(27,20,45,.95),rgba(13,10,23,.95));
+ transition:.3s;position:relative;overflow:hidden;
+}
+.service:before{
+ content:"";position:absolute;width:120px;height:120px;
+ background:rgba(151,71,255,.1);filter:blur(50px);
+ top:-70px;left:-50px;transition:.3s;
+}
+.service:hover{
+ transform:translateY(-6px);border-color:#9753ed;
+ box-shadow:var(--glow);
+}
+.service-icon{
+ width:47px;height:47px;display:grid;place-items:center;
+ border-radius:13px;background:rgba(151,71,255,.13);
+ font-size:23px;margin-bottom:17px;
+}
+.service h3{font-size:15px;margin-bottom:8px}
+.service p{font-size:11px;line-height:2;color:var(--muted)}
+.service small{
+ display:inline-block;color:#d2a9ff;font-size:10px;
+ background:rgba(151,71,255,.1);padding:6px 9px;
+ border-radius:7px;margin-top:13px;
+}
+
+/* NUMBER LIST */
+.number-section{
+ background:linear-gradient(180deg,transparent,rgba(99,41,160,.09),transparent);
+}
+.number-tools{max-width:570px;margin:0 auto 22px}
+.search{
+ width:100%;padding:15px 18px;border-radius:12px;
+ background:#130f20;border:1px solid var(--border);
+ color:white;outline:none;font-size:13px;
+}
+.search:focus{border-color:var(--purple);box-shadow:0 0 20px rgba(151,71,255,.13)}
+.number-info{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin-bottom:13px;
+ color:var(--muted);font-size:11px;
+}
+.table-wrap{
+ border:1px solid var(--border);border-radius:15px;
+ overflow:auto;background:rgba(16,13,28,.8);
+}
+table{width:100%;border-collapse:collapse;min-width:420px;text-align:right}
+th,td{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.055);font-size:12px}
+th{background:rgba(151,71,255,.1);color:#d8baff;font-weight:700}
+td{color:#e9e1f4}
+tbody tr:hover{background:rgba(151,71,255,.07)}
+.price{color:#c79aff;font-weight:800}
+.order-link{color:#c99aff;font-size:11px}
+.empty{text-align:center;color:var(--muted);padding:25px;display:none;font-size:13px}
+
+/* CTA */
+.cta{
+ border:1px solid var(--border);border-radius:23px;
+ padding:55px 25px;text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(126,49,203,.22),transparent 70%),
+ #110d1d;
+ box-shadow:0 0 60px rgba(95,40,155,.08);
+}
+.cta h2{font-size:29px;font-weight:900}
+.cta p{max-width:560px;margin:13px auto 25px;color:var(--muted);font-size:13px;line-height:2.2}
+.cta-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer strong{color:#c18aff}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:65px}
+ .hero-desc{margin-left:auto;margin-right:auto}
+ .hero-buttons,.hero-meta{justify-content:center}
+ .visual{min-height:370px}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .nav-links{
+  display:none;position:absolute;top:76px;right:0;left:0;
+  background:#100c1c;padding:22px 5%;
+  flex-direction:column;gap:20px;border-bottom:1px solid var(--border);
+ }
+ .nav-links.open{display:flex}
+ .menu-toggle{display:block}
+ .nav-action{display:none}
+ .hero h1{font-size:46px}
+ .visual{min-height:320px}
+ .ring{width:240px;height:240px}
+ .ring.r2{width:290px;height:180px}
+ .brand-core{width:115px;height:115px;font-size:70px}
+ .service-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .service{padding:17px 14px;min-height:200px}
+ .service h3{font-size:13px}
+ .service p{font-size:10px}
+ section{padding:58px 0}
+ .section-heading h2{font-size:25px}
+ .cta h2{font-size:23px}
+}
+@media(max-width:380px){
+ .service-grid{grid-template-columns:1fr}
+ .hero h1{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#home">NEXORA<span>.</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">خانه</a>
+   <a href="#services">خدمات</a>
+   <a href="#numbers">شماره مجازی</a>
+   <a href="#contact">پشتیبانی</a>
+  </nav>
+  <a class="nav-action" href="https://t.me/NEXORAShop13" target="_blank" rel="noopener">کانال فروشگاه ↗</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+ </div>
+</header>
+
+<main>
+<div class="container">
+ <section class="hero" id="home">
+  <div>
+   <div class="eyebrow"><span class="live-dot"></span> DIGITAL SERVICES • EST. NEXORA</div>
+   <h1>وارد دنیای<br><span>بی‌مرز دیجیتال</span> شو.</h1>
+   <p class="hero-desc">
+    NEXORA مجموعه‌ای برای دسترسی آسان به خدمات دیجیتال،
+    سرویس‌های تلگرام و شماره‌های مجازی؛ با پشتیبانی مستقیم و سفارش آسان.
+   </p>
+   <div class="hero-buttons">
+    <a class="btn" href="#services">اکتشاف خدمات ↙</a>
+    <a class="btn btn-outline" href="https://t.me/DarylDixo1n3" target="_blank" rel="noopener">ارتباط با پشتیبانی</a>
+   </div>
+   <div class="hero-meta">
+    <div><strong>08+</strong> دسته خدمات</div>
+    <div><strong>80+</strong> کشور شماره مجازی</div>
+    <div><strong>24/7</strong> ارتباط تلگرامی</div>
+   </div>
+  </div>
+
+  <div class="visual">
+   <div class="ring"></div>
+   <div class="ring r2"></div>
+   <div class="brand-core">N</div>
+   <div class="brand-caption">N E X O R A</div>
+   <span class="spark s1"></span>
+   <span class="spark s2"></span>
+   <span class="spark s3"></span>
+   <span class="spark s4"></span>
+  </div>
+ </section>
+</div>
+
+<section id="services">
+ <div class="container">
+  <div class="section-heading">
+   <div class="mini">WHAT WE OFFER</div>
+   <h2>خدمات <span class="glow-text">NEXORA</span></h2>
+   <p>هر چیزی که برای دنیای دیجیتال نیاز داری، یک‌جا.</p>
+  </div>
+
+  <div class="service-grid">
+   <article class="service">
+    <div class="service-icon">⭐</div>
+    <h3>استارز تلگرام</h3>
+    <p>خرید استارز برای امکانات و قابلیت‌های تلگرام.</p>
+    <small>استعلام قیمت در تلگرام</small>
+   </article>
+   <article class="service">
+    <div class="service-icon">👥</div>
+    <h3>ممبر تلگرام</h3>
+    <p>خدمات افزایش اعضای کانال و گروه تلگرامی.</p>
+    <small>استعلام قیمت در تلگرام</small>
+   </article>
+   <article class="service">
+    <div class="service-icon">👁️</div>
+    <h3>ویو تلگرام</h3>
+    <p>افزایش بازدید پست‌های کانال تلگرام.</p>
+    <small>استعلام قیمت در تلگرام</small>
+   </article>
+   <article class="service">
+    <div class="service-icon">💜</div>
+    <h3>ری‌اکشن تلگرام</h3>
+    <p>افزایش واکنش و تعامل روی پست‌ها.</p>
+    <small>استعلام قیمت در تلگرام</small>
+   </article>
+   <article class="service">
+    <div class="service-icon">🎁</div>
+    <h3>گیفت و NFT</h3>
+    <p>خدمات مرتبط با گیفت‌ها و آیتم‌های تلگرام.</p>
+    <small>استعلام قیمت در تلگرام</small>
+   </article>
+   <article class="service">
+    <div class="service-icon">🌐</div>
+    <h3>فیلترشکن</h3>
+    <p>سرویس‌های VPN در حجم‌های مختلف.</p>
+    <small>استعلام قیمت در تلگرام</small>
+   </article>
+   <article class="service">
+    <div class="service-icon">📱</div>
+    <h3>شماره مجازی</h3>
+    <p>شماره کشورهای مختلف با قیمت‌های متنوع.</p>
+    <small><a href="#numbers">مشاهده لیست قیمت ←</a></small>
+   </article>
+   <article class="service">
+    <div class="service-icon">💠</div>
+    <h3>اکانت مجازی</h3>
+    <p>خدمات مربوط به اکانت‌های مجازی و آنلاین.</p>
+    <small>استعلام قیمت در تلگرام</small>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="number-section" id="numbers">
+ <div class="container">
+  <div class="section-heading">
+   <div class="mini">VIRTUAL NUMBERS</div>
+   <h2>لیست قیمت <span class="glow-text">شماره مجازی</span></h2>
+   <p>کشور موردنظرت رو جست‌وجو کن و قیمت رو ببین.</p>
+  </div>
+
+  <div class="number-tools">
+   <input class="search" id="countrySearch" type="search" placeholder="⌕ جست‌وجوی کشور..." autocomplete="off">
+  </div>
+
+  <div class="number-info">
+   <span id="resultCount">در حال بارگذاری...</span>
+   <span>مبالغ به تومان هستند</span>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>کشور</th><th>قیمت</th><th>سفارش</th></tr></thead>
+    <tbody id="countryList"></tbody>
+   </table>
+   <div class="empty" id="emptyMessage">کشور موردنظر پیدا نشد.</div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="cta">
+   <div class="section-heading" style="margin-bottom:0">
+    <div class="mini">LET'S CONNECT</div>
+    <h2>آماده‌ای شروع کنی؟</h2>
+   </div>
+   <p>
+    برای اطلاع از قیمت به‌روز، موجودی خدمات و ثبت سفارش
+    از طریق پشتیبانی NEXORA با ما در ارتباط باش.
+   </p>
+   <div class="cta-buttons">
+    <a class="btn" href="https://t.me/DarylDixo1n3" target="_blank" rel="noopener">پشتیبانی تلگرام ↗</a>
+    <a class="btn btn-outline" href="https://t.me/NEXORAShop13" target="_blank" rel="noopener">کانال فروشگاه</a>
+    <a class="btn btn-outline" href="https://t.me/NEXORATrust13" target="_blank" rel="noopener">کانال اعتماد</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div>© 2026 <strong>NEXORA</strong> — تمامی حقوق محفوظ است.</div>
+  <div>DIGITAL UNIVERSE • BUILT FOR THE FUTURE</div>
+ </div>
+</footer>
+
+<script>
+const countries = [
+["بنگلادش",130],["کلمبیا",130],["آمریکا",130],["هند",150],
+["پاناما",160],["نیجریه",160],["سیرالیون",200],["سودان",200],
+["افغانستان",200],["ازبکستان",220],["اکوادور",240],["گواتمالا",240],
+["تایلند",240],["نپال",240],["مراکش",240],["اوگاندا",240],
+["هائیتی",240],["اتیوپی",240],["مصر",240],["سومالی",240],
+["موزامبیک",260],["گینه",250],["سوازیلند",260],["اسرائیل",260],
+["نیکاراگوئه",260],["آرژانتین",260],["برزیل",270],["مالی",270],
+["لسوتو",270],["سریلانکا",270],["مقدونیه شمالی",280],["جامائیکا",280],
+["مارتینیک",300],["هلند",300],["هندوراس",300],["مکزیک",300],
+["اردن",270],["ژاپن",300],["ترکمنستان",310],["ویتنام",310],
+["تاجیکستان",310],["موریتانی",330],["پرتغال",330],["ایرلند",330],
+["سودان جنوبی",330],["گویان فرانسه",330],["لهستان",340],["آلبانیا",340],
+["اتریش",340],["کامبوج",340],["چک",360],["گویان",360],
+["ونزوئلا",360],["هنگ کنگ",380],["لبنان",380],["لائوس",400],
+["پاپوآ گینه نو",400],["ایتالیا",400],["فیجی",381],["عربستان",400],
+["سوریه",400],["پاراگوئه",400],["پرو",400],["مالدیو",400],
+["گوادلوپ",400],["گرینلند",400],["ارمنستان",420],["رومانی",400],
+["اسپانیا",410],["بوسنی",428],["مالزی",430],["کرواسی",430],
+["اروگوئه",430],["فنلاند",400],["لوکزامبورگ",430],["فرانسه",450],
+["گرجستان",458],["آلمان",450],["مغولستان",470],["بولیوی",470],
+["آذربایجان",480],["کویت",480],["بوتان",480],["اوکراین",490],
+["یونان",500]
+];
+
+const list = document.getElementById("countryList");
+const search = document.getElementById("countrySearch");
+const empty = document.getElementById("emptyMessage");
+const count = document.getElementById("resultCount");
+
+function renderCountries(query = ""){
+ const normalized = query.trim().toLocaleLowerCase("fa");
+ const filtered = countries.filter(([name]) =>
+  name.toLocaleLowerCase("fa").includes(normalized)
+ );
+
+ list.innerHTML = "";
+ filtered.forEach(([name,price]) => {
+  const row = document.createElement("tr");
+
+  const countryCell = document.createElement("td");
+  countryCell.textContent = name;
+
+  const priceCell = document.createElement("td");
+  priceCell.className = "price";
+  priceCell.textContent = price.toLocaleString("en-US") + " تومان";
+
+  const orderCell = document.createElement("td");
+  const link = document.createElement("a");
+  link.className = "order-link";
+  link.href = "https://t.me/DarylDixo1n3";
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "سفارش ↗";
+  orderCell.appendChild(link);
+
+  row.append(countryCell,priceCell,orderCell);
+  list.appendChild(row);
+ });
+
+ count.textContent = filtered.length + " کشور از " + countries.length + " کشور";
+ empty.style.display = filtered.length ? "none" : "block";
+}
+
+search.addEventListener("input", () => renderCountries(search.value));
+renderCountries();
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+ link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+</script>
+
+</body>
+</html>
